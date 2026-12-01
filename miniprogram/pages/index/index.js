@@ -5,10 +5,12 @@ Page({
     loading: true, // 加载态：要求里"加载态齐全"就是这一条
     ok: false,
     version: '',
-    message: ''
+    message: '',
+    user: null
   },
 
   onLoad() {
+    this.setData({ user: wx.getStorageSync('user') || null })
     this.checkHealth()
   },
 
@@ -26,5 +28,9 @@ Page({
       // 网络失败 / 后端没启动都会走到这里，界面上给出可操作提示而不是白屏
       this.setData({ loading: false, ok: false, message: toMessage(err) })
     }
+  },
+
+  goLogin() {
+    wx.navigateTo({ url: '/pages/login/login' })
   }
 })

@@ -1,6 +1,18 @@
 <view class="container">
 
   <view class="card">
+    <view class="card__title">当前账号</view>
+    <block wx:if="{{user}}">
+      <view>昵称：{{user.nickname}}</view>
+      <view class="muted">用户名：{{user.username}}</view>
+    </block>
+    <block wx:else>
+      <view class="muted">尚未登录，登录后才能打卡和查看统计</view>
+      <button class="btn-primary" style="margin-top: 24rpx;" bindtap="goLogin">登录 / 注册</button>
+    </block>
+  </view>
+
+  <view class="card">
     <view class="card__title">服务连通性检测</view>
 
     <!-- 加载态 -->
@@ -21,13 +33,6 @@
       loading="{{loading}}"
       bindtap="checkHealth"
     >{{ok ? '重新检测' : '重试'}}</button>
-  </view>
-
-  <view class="card">
-    <view class="card__title">下一步要做的</view>
-    <view class="muted">1. 注册 / 登录（JWT）</view>
-    <view class="muted">2. 打卡录入与记录列表</view>
-    <view class="muted">3. 统计图表与 AI 周报</view>
   </view>
 
 </view>

@@ -1,0 +1,51 @@
+<view class="container">
+
+  <view class="card">
+    <view class="card__title">{{mode === 'login' ? '登录' : '注册'}}</view>
+
+    <view class="field">
+      <text class="label">用户名</text>
+      <input
+        value="{{username}}"
+        data-field="username"
+        bindinput="onInput"
+        placeholder="3-32 位字母、数字、下划线"
+        maxlength="32"
+      />
+    </view>
+
+    <view class="field">
+      <text class="label">密码</text>
+      <input
+        password
+        value="{{password}}"
+        data-field="password"
+        bindinput="onInput"
+        placeholder="至少 6 位"
+        maxlength="64"
+      />
+    </view>
+
+    <view class="field" wx:if="{{mode === 'register'}}">
+      <text class="label">昵称</text>
+      <input
+        value="{{nickname}}"
+        data-field="nickname"
+        bindinput="onInput"
+        placeholder="选填，默认用用户名"
+        maxlength="32"
+      />
+    </view>
+
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+
+    <button class="btn-primary" loading="{{loading}}" bindtap="submit">
+      {{mode === 'login' ? '登录' : '注册并登录'}}
+    </button>
+
+    <view class="switch" bindtap="switchMode">
+      {{mode === 'login' ? '没有账号？去注册' : '已有账号？去登录'}}
+    </view>
+  </view>
+
+</view>

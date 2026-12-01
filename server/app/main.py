@@ -8,6 +8,7 @@ from sqlalchemy import text
 from . import models  # noqa: F401  导入后才能被 create_all 发现
 from .config import APP_VERSION
 from .database import Base, engine
+from .routers import auth
 
 
 @asynccontextmanager
@@ -26,6 +27,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(auth.router)
 
 
 @app.get("/")

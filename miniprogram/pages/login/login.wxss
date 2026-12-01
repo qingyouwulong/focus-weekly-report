@@ -1,0 +1,30 @@
+.field {
+  margin-bottom: 28rpx;
+}
+
+.label {
+  display: block;
+  font-size: 26rpx;
+  color: #5b6672;
+  margin-bottom: 12rpx;
+}
+
+.field input {
+  background: #f4f6f8;
+  border-radius: 12rpx;
+  padding: 22rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.error {
+  color: #b3382c;
+  font-size: 26rpx;
+  margin: 8rpx 0 20rpx;
+}
+
+.switch {
+  text-align: center;
+  color: #2f5d8a;
+  font-size: 26rpx;
+  margin-top: 24rpx;
+}
