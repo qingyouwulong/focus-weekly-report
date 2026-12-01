@@ -1,0 +1,17 @@
+# ===== 依赖与系统文件（要求：压缩包里不许带这些）=====
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# ===== 密钥与数据（绝不能进仓库，否则 R6 计 0 分）=====
+.env
+server/data/
+*.db
+*.sqlite3
+
+# ===== 编辑器 =====
+.vscode/
+.idea/

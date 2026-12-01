@@ -1,0 +1,33 @@
+<view class="container">
+
+  <view class="card">
+    <view class="card__title">服务连通性检测</view>
+
+    <!-- 加载态 -->
+    <view wx:if="{{loading}}" class="muted">正在连接后端…</view>
+
+    <!-- 结果态 -->
+    <view wx:else>
+      <view class="{{ok ? 'tag-ok' : 'tag-bad'}}">
+        {{ok ? '● 已连接' : '● 未连接'}}
+      </view>
+      <view class="muted" style="margin-top: 12rpx;">{{message}}</view>
+      <view wx:if="{{version}}" class="muted">接口版本：{{version}}</view>
+    </view>
+
+    <button
+      class="btn-primary {{ok ? 'btn-primary--ghost' : ''}}"
+      style="margin-top: 28rpx;"
+      loading="{{loading}}"
+      bindtap="checkHealth"
+    >{{ok ? '重新检测' : '重试'}}</button>
+  </view>
+
+  <view class="card">
+    <view class="card__title">下一步要做的</view>
+    <view class="muted">1. 注册 / 登录（JWT）</view>
+    <view class="muted">2. 打卡录入与记录列表</view>
+    <view class="muted">3. 统计图表与 AI 周报</view>
+  </view>
+
+</view>

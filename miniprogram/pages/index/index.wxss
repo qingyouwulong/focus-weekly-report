@@ -1,0 +1,5 @@
+/* 本页样式尽量复用 app.wxss 的公共类，页面级只写必要的 */
+.card__title {
+  border-left: 6rpx solid #2f5d8a;
+  padding-left: 16rpx;
+}

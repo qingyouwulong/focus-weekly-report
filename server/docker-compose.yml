@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    container_name: focus-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # 数据卷：容器删了重建，SQLite 数据还在宿主机 server/data 目录里
+      - ./data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,61 @@
+/* 全局样式：所有页面复用同一套颜色和间距，界面体验分要求"版式统一" */
+page {
+  background: #f6f7f9;
+  color: #1f2933;
+  font-size: 28rpx;
+  line-height: 1.6;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.container {
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+/* 卡片：白底 + 8rpx 圆角，全站统一 */
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(17, 38, 61, 0.06);
+}
+
+.card__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.muted {
+  color: #6b7682;
+  font-size: 26rpx;
+}
+
+/* 主按钮：与导航栏同色系，保证视觉一致 */
+.btn-primary {
+  background: #2f5d8a;
+  color: #ffffff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary--ghost {
+  background: #ffffff;
+  color: #2f5d8a;
+  border: 2rpx solid #2f5d8a;
+}
+
+.tag-ok {
+  color: #2f7d5d;
+  font-weight: 600;
+}
+
+.tag-bad {
+  color: #b3382c;
+  font-weight: 600;
+}

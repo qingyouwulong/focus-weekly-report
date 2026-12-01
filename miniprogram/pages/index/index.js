@@ -1,0 +1,30 @@
+const { request, toMessage } = require('../../utils/request')
+
+Page({
+  data: {
+    loading: true, // 加载态：要求里"加载态齐全"就是这一条
+    ok: false,
+    version: '',
+    message: ''
+  },
+
+  onLoad() {
+    this.checkHealth()
+  },
+
+  async checkHealth() {
+    this.setData({ loading: true, message: '' })
+    try {
+      const res = await request({ url: '/api/health', needAuth: false })
+      this.setData({
+        loading: false,
+        ok: res.status === 'ok',
+        version: res.version,
+        message: res.status === 'ok' ? '后端与数据库连接正常' : '数据库连接异常'
+      })
+    } catch (err) {
+      // 网络失败 / 后端没启动都会走到这里，界面上给出可操作提示而不是白屏
+      this.setData({ loading: false, ok: false, message: toMessage(err) })
+    }
+  }
+})

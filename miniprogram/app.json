@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "专注周报",
+    "navigationBarBackgroundColor": "#2f5d8a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f6f7f9",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
