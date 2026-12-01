@@ -1,0 +1,48 @@
+<view class="container">
+
+  <view class="card">
+    <view class="card__title">新增专注记录</view>
+
+    <view class="field">
+      <view class="muted">科目</view>
+      <input
+        placeholder="如：数学、英语"
+        value="{{subject}}"
+        data-field="subject"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="muted">时长（分钟）</view>
+      <input
+        type="number"
+        placeholder="1–1440"
+        value="{{minutes}}"
+        data-field="minutes"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="muted">日期</view>
+      <picker mode="date" value="{{studyDate}}" bindchange="onDateChange">
+        <view class="picker-value">{{studyDate}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="muted">备注（可选）</view>
+      <textarea
+        placeholder="今天学了什么"
+        value="{{note}}"
+        data-field="note"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view wx:if="{{error}}" class="tag-bad" style="margin-bottom: 20rpx;">{{error}}</view>
+    <button class="btn-primary" loading="{{loading}}" bindtap="submit">保存打卡</button>
+  </view>
+
+</view>

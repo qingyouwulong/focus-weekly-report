@@ -1,0 +1,35 @@
+<view class="container">
+
+  <view class="card">
+    <view class="card__title">专注记录（{{total}} 条）</view>
+    <button class="btn-primary" bindtap="goAdd">＋ 新增打卡</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted" style="padding: 24rpx;">正在加载…</view>
+
+  <view wx:elif="{{error}}" class="card">
+    <view class="tag-bad">{{error}}</view>
+    <button class="btn-primary btn-primary--ghost" style="margin-top: 24rpx;" bindtap="loadList">重试</button>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="card muted">
+    还没有打卡记录，点上方按钮开始今天的专注
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="record__row">
+      <view>
+        <view>{{item.subject}}</view>
+        <view class="muted">{{item.study_date}} · {{item.minutes}} 分钟</view>
+      </view>
+      <view
+        class="record__del"
+        data-id="{{item.id}}"
+        data-subject="{{item.subject}}"
+        bindtap="onDelete"
+      >删除</view>
+    </view>
+    <view wx:if="{{item.note}}" class="muted record__note">备注：{{item.note}}</view>
+  </view>
+
+</view>

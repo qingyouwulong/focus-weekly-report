@@ -1,5 +1,6 @@
 """请求与响应的数据模型（Pydantic）。参数校验放在后端，前端校验只能当体验优化。"""
 import re
+from datetime import date
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -41,3 +42,35 @@ class UserOut(BaseModel):
 class AuthOut(BaseModel):
     token: str
     user: UserOut
+
+
+class RecordIn(BaseModel):
+    subject: str = Field(..., min_length=1, max_length=32)
+    minutes: int = Field(..., ge=1, le=1440)
+    study_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    note: str = Field(default="", max_length=200)
+
+    @field_validator("study_date")
+    def _check_date(cls, value: str) -> str:
+        # 正则只保证格式，再解析一次保证是真实日期（如 2026-13-40 会被拒）
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            raise ValueError("日期应为真实存在的 YYYY-MM-DD")
+        return value
+
+
+class RecordOut(BaseModel):
+    id: int
+    subject: str
+    minutes: int
+    study_date: str
+    note: str
+    created_at: str
+
+    model_config = {"from_attributes": True}
+
+
+class RecordList(BaseModel):
+    total: int
+    items: list[RecordOut]

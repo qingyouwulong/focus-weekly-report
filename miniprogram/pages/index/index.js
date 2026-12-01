@@ -32,5 +32,9 @@ Page({
 
   goLogin() {
     wx.navigateTo({ url: '/pages/login/login' })
+  },
+
+  goRecords() {
+    wx.navigateTo({ url: '/pages/records/records' })
   }
 })
