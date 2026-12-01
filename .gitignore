@@ -15,6 +15,7 @@ server/data/
 # ===== 编辑器 =====
 .vscode/
 .idea/
+project.private.config.json
 
 # ===== 日志 =====
 *.log
