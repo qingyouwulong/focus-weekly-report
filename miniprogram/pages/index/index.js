@@ -36,5 +36,9 @@ Page({
 
   goRecords() {
     wx.navigateTo({ url: '/pages/records/records' })
+  },
+
+  goStats() {
+    wx.navigateTo({ url: '/pages/stats/stats' })
   }
 })

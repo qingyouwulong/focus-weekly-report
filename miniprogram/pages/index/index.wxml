@@ -6,6 +6,7 @@
       <view>昵称：{{user.nickname}}</view>
       <view class="muted">用户名：{{user.username}}</view>
       <button class="btn-primary" style="margin-top: 24rpx;" bindtap="goRecords">进入打卡记录</button>
+      <button class="btn-primary btn-primary--ghost" style="margin-top: 20rpx;" bindtap="goStats">查看专注统计</button>
     </block>
     <block wx:else>
       <view class="muted">尚未登录，登录后才能打卡和查看统计</view>

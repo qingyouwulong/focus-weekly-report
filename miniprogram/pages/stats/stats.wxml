@@ -1,0 +1,56 @@
+<view class="container">
+
+  <view wx:if="{{loading}}" class="muted" style="padding: 24rpx;">正在统计…</view>
+
+  <view wx:elif="{{error}}" class="card">
+    <view class="tag-bad">{{error}}</view>
+    <button class="btn-primary btn-primary--ghost" style="margin-top: 24rpx;" bindtap="loadStats">重试</button>
+  </view>
+
+  <block wx:else>
+
+    <view class="summary">
+      <view class="card summary__item">
+        <view class="summary__num">{{totalText}}</view>
+        <view class="muted">总专注时长</view>
+      </view>
+      <view class="card summary__item">
+        <view class="summary__num">{{totalRecords}}</view>
+        <view class="muted">打卡条数</view>
+      </view>
+      <view class="card summary__item">
+        <view class="summary__num">{{activeDays}}</view>
+        <view class="muted">专注天数</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card__title">科目分布</view>
+      <view wx:if="{{bySubject.length === 0}}" class="muted">暂无打卡数据</view>
+      <view wx:for="{{bySubject}}" wx:key="subject" class="subject">
+        <view class="subject__head">
+          <view>{{item.subject}}</view>
+          <view class="muted">{{item.minutes}} 分钟 · {{item.count}} 次</view>
+        </view>
+        <view class="bar">
+          <view class="bar__fill" style="width: {{item.width}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card__title">近 14 天趋势</view>
+      <view wx:if="{{totalRecords === 0}}" class="muted">暂无打卡数据</view>
+      <view wx:else class="days">
+        <view wx:for="{{byDays}}" wx:key="date" class="day">
+          <view class="day__bar-wrap">
+            <view class="day__bar" style="height: {{item.height}}%;"></view>
+          </view>
+          <view class="day__label">{{item.showLabel ? item.label : ''}}</view>
+        </view>
+      </view>
+    </view>
+
+  </block>
+
+</view>
