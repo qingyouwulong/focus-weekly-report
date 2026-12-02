@@ -4,7 +4,8 @@
     "pages/login/login",
     "pages/records/records",
     "pages/record-add/record-add",
-    "pages/stats/stats"
+    "pages/stats/stats",
+    "pages/report/report"
   ],
   "window": {
     "navigationBarTitleText": "专注周报",

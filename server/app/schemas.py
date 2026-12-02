@@ -74,3 +74,12 @@ class RecordOut(BaseModel):
 class RecordList(BaseModel):
     total: int
     items: list[RecordOut]
+
+
+class ReportOut(BaseModel):
+    id: int
+    week_start: str
+    content: str
+    created_at: str
+
+    model_config = {"from_attributes": True}

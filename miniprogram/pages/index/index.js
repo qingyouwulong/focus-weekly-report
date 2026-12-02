@@ -40,5 +40,9 @@ Page({
 
   goStats() {
     wx.navigateTo({ url: '/pages/stats/stats' })
+  },
+
+  goReport() {
+    wx.navigateTo({ url: '/pages/report/report' })
   }
 })

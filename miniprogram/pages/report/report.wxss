@@ -1,0 +1,5 @@
+.report-content {
+  margin-top: 20rpx;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}

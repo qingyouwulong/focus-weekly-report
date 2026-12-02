@@ -1,0 +1,30 @@
+<view class="container">
+
+  <view wx:if="{{loading}}" class="muted" style="padding: 24rpx;">正在读取周报…</view>
+
+  <view wx:elif="{{error}}" class="card">
+    <view class="tag-bad">{{error}}</view>
+    <button class="btn-primary btn-primary--ghost" style="margin-top: 24rpx;" bindtap="loadLatest">重试</button>
+  </view>
+
+  <block wx:else>
+
+    <view wx:if="{{report}}" class="card">
+      <view class="card__title">本周 AI 周报</view>
+      <view class="muted">统计周起始：{{report.week_start}} · 生成于 {{report.created_at}}</view>
+      <view class="report-content">{{displayContent}}</view>
+    </view>
+
+    <view wx:else class="card muted">
+      还没有生成过周报。点下面按钮，让 AI 根据你本周的打卡记录生成一份学习复盘。
+    </view>
+
+    <button
+      class="btn-primary"
+      loading="{{generating}}"
+      bindtap="generate"
+    >{{generating ? 'AI 生成中，请稍候…' : '生成本周周报'}}</button>
+
+  </block>
+
+</view>
