@@ -2,23 +2,10 @@
   margin-bottom: 28rpx;
 }
 
-.field input,
-.field textarea {
-  margin-top: 12rpx;
-  background: #f6f7f9;
-  border-radius: 12rpx;
-  padding: 20rpx 24rpx;
-  width: 100%;
-  box-sizing: border-box;
-}
-
 .field textarea {
   height: 160rpx;
 }
 
 .picker-value {
   margin-top: 12rpx;
-  background: #f6f7f9;
-  border-radius: 12rpx;
-  padding: 20rpx 24rpx;
 }

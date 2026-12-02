@@ -1,6 +1,6 @@
-/* 全局样式：所有页面复用同一套颜色和间距，界面体验分要求"版式统一" */
+/* 全局样式：所有页面复用同一套颜色、间距和组件样式，保证版式统一 */
 page {
-  background: #f6f7f9;
+  background: #f2f4f7;
   color: #1f2933;
   font-size: 28rpx;
   line-height: 1.6;
@@ -12,19 +12,21 @@ page {
   box-sizing: border-box;
 }
 
-/* 卡片：白底 + 8rpx 圆角，全站统一 */
+/* 卡片：白底 + 大圆角 + 柔和阴影 + 极浅描边，全站统一 */
 .card {
   background: #ffffff;
-  border-radius: 16rpx;
+  border-radius: 20rpx;
   padding: 32rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 2rpx 12rpx rgba(17, 38, 61, 0.06);
+  border: 1rpx solid #eef1f5;
+  box-shadow: 0 4rpx 20rpx rgba(17, 38, 61, 0.08);
 }
 
 .card__title {
-  font-size: 30rpx;
+  font-size: 32rpx;
   font-weight: 600;
-  margin-bottom: 16rpx;
+  margin-bottom: 20rpx;
+  letter-spacing: 1rpx;
 }
 
 .muted {
@@ -32,22 +34,63 @@ page {
   font-size: 26rpx;
 }
 
-/* 主按钮：与导航栏同色系，保证视觉一致 */
+/* 主按钮：蓝色渐变 + 轻投影，按压时略微变淡；flex 保证文字真正居中 */
 .btn-primary {
-  background: #2f5d8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2f5d8a, #3d74a3);
   color: #ffffff;
-  border-radius: 12rpx;
+  border-radius: 14rpx;
   font-size: 30rpx;
   height: 88rpx;
-  line-height: 88rpx;
-  text-align: center;
+  padding: 0;
   border: none;
+  box-shadow: 0 6rpx 16rpx rgba(47, 93, 138, 0.28);
+}
+
+.btn-primary:active {
+  opacity: 0.88;
 }
 
 .btn-primary--ghost {
   background: #ffffff;
   color: #2f5d8a;
   border: 2rpx solid #2f5d8a;
+  box-shadow: none;
+}
+
+.btn-primary[disabled] {
+  opacity: 0.6;
+}
+
+/* 表单控件通用质感：输入框给固定高度，文字垂直居中，避免内边距打架 */
+.field input {
+  background: #f4f6f8;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.field textarea,
+.picker-value {
+  background: #f4f6f8;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 表单控件继承全局字体，避免输入框字体和页面不一致 */
+input,
+textarea,
+picker {
+  font-family: inherit;
 }
 
 .tag-ok {

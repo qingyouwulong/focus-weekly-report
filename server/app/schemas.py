@@ -50,6 +50,13 @@ class RecordIn(BaseModel):
     study_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
     note: str = Field(default="", max_length=200)
 
+    @field_validator("subject")
+    def _check_subject(cls, value: str) -> str:
+        # 纯空格的科目要拦下；入库前去掉首尾空白
+        if not value.strip():
+            raise ValueError("科目不能为空")
+        return value.strip()
+
     @field_validator("study_date")
     def _check_date(cls, value: str) -> str:
         # 正则只保证格式，再解析一次保证是真实日期（如 2026-13-40 会被拒）

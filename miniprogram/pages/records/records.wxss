@@ -10,6 +10,10 @@
   padding: 8rpx 16rpx;
 }
 
+.record__del:active {
+  opacity: 0.6;
+}
+
 .record__note {
   margin-top: 12rpx;
 }

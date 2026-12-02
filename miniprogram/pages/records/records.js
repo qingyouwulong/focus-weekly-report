@@ -31,6 +31,11 @@ Page({
     wx.navigateTo({ url: '/pages/record-add/record-add' })
   },
 
+  // 下拉刷新：重新拉取记录，结束后收起刷新动画
+  onPullDownRefresh() {
+    this.loadList().finally(() => wx.stopPullDownRefresh())
+  },
+
   onDelete(e) {
     const { id, subject } = e.currentTarget.dataset
     wx.showModal({

@@ -10,6 +10,7 @@
         value="{{subject}}"
         data-field="subject"
         bindinput="onInput"
+        maxlength="32"
       />
     </view>
 
@@ -21,6 +22,7 @@
         value="{{minutes}}"
         data-field="minutes"
         bindinput="onInput"
+        maxlength="4"
       />
     </view>
 
@@ -38,6 +40,7 @@
         value="{{note}}"
         data-field="note"
         bindinput="onInput"
+        maxlength="200"
       />
     </view>
 
