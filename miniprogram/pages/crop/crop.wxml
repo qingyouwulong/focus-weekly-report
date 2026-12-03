@@ -1,0 +1,28 @@
+<view class="crop-page">
+
+  <movable-area class="crop-area" scale-area>
+    <movable-view
+      class="crop-view"
+      direction="all"
+      scale
+      scale-min="0.6"
+      scale-max="3"
+      x="{{x}}"
+      y="{{y}}"
+      scale-value="{{scale}}"
+      bindchange="onMove"
+      bindscale="onScale"
+      style="width:{{w}}px;height:{{h}}px;"
+    >
+      <image class="crop-image" src="{{path}}" mode="aspectFill" />
+    </movable-view>
+  </movable-area>
+
+  <view class="crop-tip">拖动调整位置，双指缩放，把想保留的区域对准屏幕</view>
+
+  <view class="crop-bar">
+    <button class="crop-btn crop-btn--ghost" bindtap="cancel">取消</button>
+    <button class="crop-btn" bindtap="confirm">使用这张图</button>
+  </view>
+
+</view>

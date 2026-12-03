@@ -1,6 +1,6 @@
 <bg-layer id="bg" />
 
-<view class="container">
+<view class="container" style="--card-opacity: {{cardOpacity}};">
 
   <view class="card">
     <view class="card__title">当前账号</view>
@@ -17,11 +17,9 @@
     </block>
   </view>
 
-  <button
-    class="btn-primary btn-primary--ghost"
-    style="margin: 8rpx auto 24rpx;"
-    bindtap="goSettings"
-  >外观设置</button>
+  <view class="card">
+    <button class="btn-primary btn-primary--ghost" bindtap="goSettings">外观设置</button>
+  </view>
 
   <view class="card">
     <view class="card__title">服务连通性检测</view>

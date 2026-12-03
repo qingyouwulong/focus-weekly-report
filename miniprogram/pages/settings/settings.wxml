@@ -1,6 +1,6 @@
 <bg-layer id="bg" />
 
-<view class="container">
+<view class="container" style="--card-opacity: {{cardOpacity}};">
 
   <view class="card">
     <view class="card__title">背景主题</view>
@@ -12,15 +12,28 @@
         data-key="{{item.key}}"
         bindtap="onPickTheme"
       >
-        <view class="theme-item__swatch theme-item__swatch--{{item.key}}"></view>
+        <view class="theme-item__swatch theme-item__swatch--{{item.key}}">
+          <image
+            wx:if="{{item.key === 'photo' && photoPath}}"
+            class="swatch__photo"
+            src="{{photoPath}}"
+            mode="aspectFill"
+          />
+        </view>
         <view class="theme-item__name">{{item.name}}</view>
       </view>
     </view>
+    <button
+      wx:if="{{current === 'photo'}}"
+      class="btn-primary btn-primary--ghost"
+      style="margin-top: 24rpx;"
+      bindtap="clearPhoto"
+    >清除相册背景</button>
   </view>
 
   <view class="card">
-    <view class="card__title">柔化程度</view>
-    <view class="muted">拖动调节白色遮罩浓度，背景越柔，卡片缝隙里的文字越清晰。</view>
+    <view class="card__title">背景可见度</view>
+    <view class="muted">数值越高卡片越透、背景越明显；越低卡片越实、文字越稳。</view>
     <slider
       min="0"
       max="100"

@@ -1,6 +1,6 @@
 <bg-layer id="bg" />
 
-<view class="container">
+<view class="container" style="--card-opacity: {{cardOpacity}};">
 
   <view class="card">
     <view class="card__title">{{mode === 'login' ? '登录' : '注册'}}</view>

@@ -9,10 +9,13 @@ Page({
     activeDays: 0,
     totalText: '',
     bySubject: [],
-    byDays: []
+    byDays: [],
+    cardOpacity: 0.95
   },
 
   onShow() {
+    const app = getApp()
+    this.setData({ cardOpacity: app.prefMetrics().cardOpacity })
     const bg = this.selectComponent('#bg')
     if (bg) bg.refresh()
     if (!wx.getStorageSync('token')) {

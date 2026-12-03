@@ -14,9 +14,9 @@ page {
   z-index: 1;
 }
 
-/* 卡片：白底 + 大圆角 + 柔和阴影 + 极浅描边，全站统一 */
+/* 卡片：半透明白底 + 大圆角 + 柔和阴影 + 极浅描边，透明度由页面 --card-opacity 控制 */
 .card {
-  background: #ffffff;
+  background: rgba(255, 255, 255, var(--card-opacity, 0.9));
   border-radius: 20rpx;
   padding: 32rpx;
   margin-bottom: 24rpx;
@@ -58,7 +58,7 @@ page {
 }
 
 .btn-primary--ghost {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.85);
   color: #2f5d8a;
   border: 2rpx solid #2f5d8a;
   box-shadow: none;

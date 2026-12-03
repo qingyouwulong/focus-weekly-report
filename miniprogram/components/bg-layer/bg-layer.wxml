@@ -1,3 +1,19 @@
 <view class="bg-layer bg-layer--{{theme}}">
+  <movable-area
+    wx:if="{{theme === 'photo' && photo.path}}"
+    class="bg-photo-area"
+    scale-area
+  >
+    <movable-view
+      class="bg-photo-view"
+      x="{{photo.x}}"
+      y="{{photo.y}}"
+      scale-value="{{photo.scale}}"
+      disabled
+      style="width:{{photo.w}}px;height:{{photo.h}}px;"
+    >
+      <image class="bg-layer__image" src="{{photo.path}}" mode="aspectFill" />
+    </movable-view>
+  </movable-area>
   <view class="bg-layer__mask" style="opacity: {{maskOpacity}};"></view>
 </view>

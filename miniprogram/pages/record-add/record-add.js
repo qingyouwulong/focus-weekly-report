@@ -15,10 +15,13 @@ Page({
     studyDate: today(),
     note: '',
     loading: false,
-    error: ''
+    error: '',
+    cardOpacity: 0.95
   },
 
   onShow() {
+    const app = getApp()
+    this.setData({ cardOpacity: app.prefMetrics().cardOpacity })
     const bg = this.selectComponent('#bg')
     if (bg) bg.refresh()
   },

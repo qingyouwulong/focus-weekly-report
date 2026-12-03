@@ -12,6 +12,10 @@
   background: #f2f4f7;
 }
 
+.bg-layer--photo {
+  background: #f2f4f7;
+}
+
 .bg-layer--sky {
   background: linear-gradient(160deg, #d8e6f2, #eef4f9);
 }
@@ -31,4 +35,23 @@
   right: 0;
   bottom: 0;
   background: #ffffff;
+}
+
+.bg-photo-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bg-photo-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.bg-layer__image {
+  width: 100%;
+  height: 100%;
 }

@@ -6,7 +6,8 @@ Page({
     ok: false,
     version: '',
     message: '',
-    user: null
+    user: null,
+    cardOpacity: 0.95
   },
 
   onLoad() {
@@ -15,7 +16,9 @@ Page({
   },
 
   onShow() {
-    // 从设置页返回时刷新背景层主题/遮罩
+    // 从设置页返回时刷新背景层主题/遮罩与卡片透明度
+    const app = getApp()
+    this.setData({ cardOpacity: app.prefMetrics().cardOpacity })
     const bg = this.selectComponent('#bg')
     if (bg) bg.refresh()
   },

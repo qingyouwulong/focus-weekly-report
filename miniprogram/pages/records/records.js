@@ -5,11 +5,14 @@ Page({
     loading: true,
     list: [],
     total: 0,
-    error: ''
+    error: '',
+    cardOpacity: 0.95
   },
 
   // onShow：每次从新增页返回都会重新加载，保证刚保存的记录立刻出现
   onShow() {
+    const app = getApp()
+    this.setData({ cardOpacity: app.prefMetrics().cardOpacity })
     const bg = this.selectComponent('#bg')
     if (bg) bg.refresh()
     if (!wx.getStorageSync('token')) {

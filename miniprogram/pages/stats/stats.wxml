@@ -1,6 +1,6 @@
 <bg-layer id="bg" />
 
-<view class="container">
+<view class="container" style="--card-opacity: {{cardOpacity}};">
 
   <view wx:if="{{loading}}" class="muted" style="padding: 24rpx;">正在统计…</view>
 
