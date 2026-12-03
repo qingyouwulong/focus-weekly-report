@@ -1,3 +1,5 @@
+<bg-layer id="bg" />
+
 <view class="container">
 
   <view class="card">

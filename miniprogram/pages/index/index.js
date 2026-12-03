@@ -14,6 +14,12 @@ Page({
     this.checkHealth()
   },
 
+  onShow() {
+    // 从设置页返回时刷新背景层主题/遮罩
+    const bg = this.selectComponent('#bg')
+    if (bg) bg.refresh()
+  },
+
   async checkHealth() {
     this.setData({ loading: true, message: '' })
     try {
@@ -44,5 +50,9 @@ Page({
 
   goReport() {
     wx.navigateTo({ url: '/pages/report/report' })
+  },
+
+  goSettings() {
+    wx.navigateTo({ url: '/pages/settings/settings' })
   }
 })

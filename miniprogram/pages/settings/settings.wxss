@@ -1,0 +1,53 @@
+.theme-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+
+.theme-item {
+  width: calc(50% - 12rpx);
+  box-sizing: border-box;
+  border: 2rpx solid #eef1f5;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.theme-item--active {
+  border-color: #2f5d8a;
+  background: #f4f8fc;
+}
+
+.theme-item__swatch {
+  height: 96rpx;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.theme-item__swatch--none {
+  background: #f2f4f7;
+}
+
+.theme-item__swatch--sky {
+  background: linear-gradient(160deg, #d8e6f2, #eef4f9);
+}
+
+.theme-item__swatch--cream {
+  background: linear-gradient(160deg, #f2ecdf, #f9f5ec);
+}
+
+.theme-item__swatch--mint {
+  background: linear-gradient(160deg, #dbeae2, #eef5f1);
+}
+
+.theme-item__name {
+  font-size: 26rpx;
+  color: #1f2933;
+}
+
+.mask-value {
+  text-align: center;
+  font-size: 26rpx;
+  color: #2f5d8a;
+  margin-top: 8rpx;
+}

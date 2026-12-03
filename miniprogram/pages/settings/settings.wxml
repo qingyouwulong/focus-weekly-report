@@ -1,0 +1,37 @@
+<bg-layer id="bg" />
+
+<view class="container">
+
+  <view class="card">
+    <view class="card__title">背景主题</view>
+    <view class="theme-grid">
+      <view
+        wx:for="{{themes}}"
+        wx:key="key"
+        class="theme-item {{current === item.key ? 'theme-item--active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onPickTheme"
+      >
+        <view class="theme-item__swatch theme-item__swatch--{{item.key}}"></view>
+        <view class="theme-item__name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card__title">柔化程度</view>
+    <view class="muted">拖动调节白色遮罩浓度，背景越柔，卡片缝隙里的文字越清晰。</view>
+    <slider
+      min="0"
+      max="100"
+      step="1"
+      value="{{mask}}"
+      activeColor="#2f5d8a"
+      block-color="#2f5d8a"
+      bindchanging="onMaskChange"
+      bindchange="onMaskChange"
+    />
+    <view class="mask-value">当前 {{mask}}%</view>
+  </view>
+
+</view>

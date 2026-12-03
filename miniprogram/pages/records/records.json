@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "专注记录",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "bg-layer": "/components/bg-layer/bg-layer"
+  }
 }

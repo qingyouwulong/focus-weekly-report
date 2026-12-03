@@ -18,6 +18,11 @@ Page({
     error: ''
   },
 
+  onShow() {
+    const bg = this.selectComponent('#bg')
+    if (bg) bg.refresh()
+  },
+
   onInput(e) {
     this.setData({ [e.currentTarget.dataset.field]: e.detail.value })
   },

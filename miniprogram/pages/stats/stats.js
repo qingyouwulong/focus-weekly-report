@@ -13,6 +13,8 @@ Page({
   },
 
   onShow() {
+    const bg = this.selectComponent('#bg')
+    if (bg) bg.refresh()
     if (!wx.getStorageSync('token')) {
       wx.reLaunch({ url: '/pages/login/login' })
       return

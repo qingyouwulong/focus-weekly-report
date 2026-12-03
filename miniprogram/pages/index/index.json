@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "专注周报",
-  "usingComponents": {}
+  "usingComponents": {
+    "bg-layer": "/components/bg-layer/bg-layer"
+  }
 }

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "外观设置",
+  "usingComponents": {
+    "bg-layer": "/components/bg-layer/bg-layer"
+  }
+}

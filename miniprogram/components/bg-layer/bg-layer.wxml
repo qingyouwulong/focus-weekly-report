@@ -1,0 +1,3 @@
+<view class="bg-layer bg-layer--{{theme}}">
+  <view class="bg-layer__mask" style="opacity: {{maskOpacity}};"></view>
+</view>

@@ -1,3 +1,5 @@
+<bg-layer id="bg" />
+
 <view class="container">
 
   <view wx:if="{{loading}}" class="muted" style="padding: 24rpx;">正在读取周报…</view>

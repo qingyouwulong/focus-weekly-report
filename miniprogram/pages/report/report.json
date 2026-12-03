@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "AI 周报"
+  "navigationBarTitleText": "AI 周报",
+  "usingComponents": {
+    "bg-layer": "/components/bg-layer/bg-layer"
+  }
 }

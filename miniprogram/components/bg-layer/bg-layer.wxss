@@ -1,0 +1,34 @@
+/* 背景层固定在页面最底层，内容层在 app.wxss 的 .container 上抬到上层 */
+.bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+}
+
+.bg-layer--none {
+  background: #f2f4f7;
+}
+
+.bg-layer--sky {
+  background: linear-gradient(160deg, #d8e6f2, #eef4f9);
+}
+
+.bg-layer--cream {
+  background: linear-gradient(160deg, #f2ecdf, #f9f5ec);
+}
+
+.bg-layer--mint {
+  background: linear-gradient(160deg, #dbeae2, #eef5f1);
+}
+
+.bg-layer__mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+}

@@ -1,3 +1,5 @@
+<bg-layer id="bg" />
+
 <view class="container">
 
   <view class="card">
@@ -14,6 +16,12 @@
       <button class="btn-primary" style="margin-top: 24rpx;" bindtap="goLogin">登录 / 注册</button>
     </block>
   </view>
+
+  <button
+    class="btn-primary btn-primary--ghost"
+    style="margin: 8rpx auto 24rpx;"
+    bindtap="goSettings"
+  >外观设置</button>
 
   <view class="card">
     <view class="card__title">服务连通性检测</view>

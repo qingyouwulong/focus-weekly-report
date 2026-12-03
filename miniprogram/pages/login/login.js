@@ -10,6 +10,11 @@ Page({
     error: ''
   },
 
+  onShow() {
+    const bg = this.selectComponent('#bg')
+    if (bg) bg.refresh()
+  },
+
   switchMode() {
     this.setData({ mode: this.data.mode === 'login' ? 'register' : 'login', error: '' })
   },
