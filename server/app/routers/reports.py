@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..llm import LLMError, call_weekly_review
-from ..models import Record, Report, User, now_iso
+from ..models import Record, Report, SubjectGoal, User, now_iso
 from ..schemas import ReportOut
 from ..security import get_current_user
 
@@ -33,6 +33,12 @@ def generate_report(
     if not records:
         raise HTTPException(status_code=400, detail="本周还没有打卡记录，先去打卡再来生成周报")
 
+    goals = (
+        db.query(SubjectGoal)
+        .filter(SubjectGoal.user_id == current.id)
+        .all()
+    )
+
     payload = {
         "week_start": monday,
         "total_minutes": sum(r.minutes for r in records),
@@ -45,6 +51,14 @@ def generate_report(
                 "note": r.note,
             }
             for r in records
+        ],
+        "goals": [
+            {
+                "subject": g.subject,
+                "target_minutes": g.target_minutes,
+                "target_content": g.target_content,
+            }
+            for g in goals
         ],
     }
 

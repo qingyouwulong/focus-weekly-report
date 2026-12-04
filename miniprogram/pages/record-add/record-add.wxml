@@ -36,9 +36,9 @@
     </view>
 
     <view class="field">
-      <view class="muted">备注（可选）</view>
+      <view class="muted">学习内容（可选）</view>
       <textarea
-        placeholder="今天学了什么"
+        placeholder="今天学了哪些章节、知识点或题目"
         value="{{note}}"
         data-field="note"
         bindinput="onInput"

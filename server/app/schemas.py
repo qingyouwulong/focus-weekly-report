@@ -67,6 +67,39 @@ class RecordIn(BaseModel):
         return value
 
 
+class GoalIn(BaseModel):
+    subject: str = Field(..., min_length=1, max_length=32)
+    target_minutes: int = Field(..., ge=1, le=1440)
+    target_content: str = Field(default="", max_length=200)
+
+    @field_validator("subject")
+    def _check_subject(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("科目不能为空")
+        return value.strip()
+
+    @field_validator("target_content")
+    def _check_content(cls, value: str) -> str:
+        return (value or "").strip()
+
+
+class GoalOut(BaseModel):
+    id: int
+    subject: str
+    goal_minutes: int
+    target_content: str
+    week_minutes: int
+    goal_rate: int
+    goal_gap_minutes: int
+    created_at: str
+
+    model_config = {"from_attributes": True}
+
+
+class GoalOption(BaseModel):
+    subject: str
+
+
 class RecordOut(BaseModel):
     id: int
     subject: str

@@ -37,6 +37,10 @@
         <view class="bar">
           <view class="bar__fill" style="width: {{item.width}}%;"></view>
         </view>
+        <view wx:if="{{item.goal_minutes !== null}}" class="subject__goal muted">
+          本周 {{item.week_minutes}}/{{item.goal_minutes}} 分钟 · 完成 {{item.goal_rate}}%<text wx:if="{{item.goal_gap_minutes > 0}}"> · 还差 {{item.goal_gap_minutes}} 分钟</text><text wx:else> · 已达标</text>
+        </view>
+        <view wx:if="{{item.target_content}}" class="subject__goal muted">内容目标：{{item.target_content}}</view>
       </view>
     </view>
 

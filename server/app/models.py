@@ -44,6 +44,22 @@ class Record(Base):
     created_at: Mapped[str] = mapped_column(String(32), nullable=False, default=now_iso)
 
 
+class SubjectGoal(Base):
+    """单科周目标：每科目标分钟数必填，章节/内容目标选填。"""
+
+    __tablename__ = "subject_goals"
+    __table_args__ = (
+        Index("ix_goals_user_subject", "user_id", "subject", unique=True),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    subject: Mapped[str] = mapped_column(String(32), nullable=False)
+    target_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
+    target_content: Mapped[str] = mapped_column(String(200), nullable=False, default="")
+    created_at: Mapped[str] = mapped_column(String(32), nullable=False, default=now_iso)
+
+
 class Report(Base):
     """AI 周报表。存生成结果而不是每次重新调大模型，省钱也能回看历史（F7）。"""
 

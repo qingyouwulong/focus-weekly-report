@@ -46,6 +46,10 @@
   border-radius: 8rpx;
 }
 
+.subject__goal {
+  margin-top: 12rpx;
+}
+
 .days {
   display: flex;
   align-items: flex-end;

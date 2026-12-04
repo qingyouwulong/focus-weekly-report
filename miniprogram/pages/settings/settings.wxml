@@ -32,6 +32,16 @@
   </view>
 
   <view class="card">
+    <view class="card__title">学习目标</view>
+    <button class="btn-primary btn-primary--ghost" bindtap="goGoals">管理单科周目标</button>
+  </view>
+
+  <view class="card">
+    <view class="card__title">账号</view>
+    <button class="btn-primary btn-primary--ghost logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <view class="card">
     <view class="card__title">背景可见度</view>
     <view class="muted">数值越高卡片越透、背景越明显；越低卡片越实、文字越稳。</view>
     <slider

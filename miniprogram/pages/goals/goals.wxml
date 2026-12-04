@@ -1,0 +1,89 @@
+<bg-layer id="bg" />
+
+<view class="container" style="--card-opacity: {{cardOpacity}};">
+
+  <view class="card">
+    <view class="card__title">单科周目标</view>
+    <view class="muted">每科目标分钟数必填；章节或知识点目标选填，AI 周报会结合打卡内容一起分析。</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted" style="padding: 24rpx;">正在加载目标…</view>
+
+  <view wx:elif="{{error}}" class="card">
+    <view class="tag-bad">{{error}}</view>
+    <button class="btn-primary btn-primary--ghost" style="margin-top: 24rpx;" bindtap="loadAll">重试</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{list.length === 0}}" class="card muted">
+      还没有设置单科目标，先在下方新增一个。
+    </view>
+
+    <view wx:for="{{list}}" wx:key="id" class="card">
+      <view class="goal__head">
+        <view class="goal__subject">{{item.subject}}</view>
+        <view class="muted">{{item.week_minutes}}/{{item.goal_minutes}} 分钟 · {{item.goal_rate}}%</view>
+      </view>
+      <view class="muted" wx:if="{{item.target_content}}">内容目标：{{item.target_content}}</view>
+      <view class="muted" wx:if="{{item.goal_gap_minutes > 0}}">还差 {{item.goal_gap_minutes}} 分钟达标</view>
+      <view class="tag-ok" wx:else>本周已达标</view>
+      <view class="goal__actions">
+        <button class="btn-primary btn-primary--ghost goal__btn" data-id="{{item.id}}" bindtap="openEdit">编辑</button>
+        <button class="goal__btn goal__delete" data-id="{{item.id}}" data-subject="{{item.subject}}" bindtap="onDelete">删除</button>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card__title">{{editing ? '编辑目标' : '新增目标'}}</view>
+
+      <view class="field">
+        <view class="muted">科目</view>
+        <input
+          placeholder="从下方选择，或手动输入新科目"
+          value="{{subject}}"
+          data-field="subject"
+          bindinput="onInput"
+          maxlength="32"
+        />
+        <view class="chips" wx:if="{{options.length}}">
+          <view
+            wx:for="{{options}}"
+            wx:key="subject"
+            class="chip"
+            data-subject="{{item.subject}}"
+            bindtap="onPickSubject"
+          >{{item.subject}}</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="muted">目标时长（分钟）</view>
+        <input
+          type="number"
+          placeholder="1–1440"
+          value="{{minutes}}"
+          data-field="minutes"
+          bindinput="onInput"
+          maxlength="4"
+        />
+      </view>
+
+      <view class="field">
+        <view class="muted">内容目标（可选）</view>
+        <textarea
+          placeholder="如：学完文件管理章节，覆盖目录、inode、磁盘空间管理"
+          value="{{content}}"
+          data-field="content"
+          bindinput="onInput"
+          maxlength="200"
+        />
+      </view>
+
+      <view wx:if="{{error}}" class="tag-bad" style="margin-bottom: 20rpx;">{{error}}</view>
+
+      <button class="btn-primary" bindtap="save">{{editing ? '保存修改' : '保存目标'}}</button>
+      <button wx:if="{{editing}}" class="btn-primary btn-primary--ghost" style="margin-top: 20rpx;" bindtap="cancelForm">取消编辑</button>
+    </view>
+  </block>
+
+</view>

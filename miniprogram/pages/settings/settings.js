@@ -99,5 +99,25 @@ Page({
     })
     const bg = this.selectComponent('#bg')
     if (bg) bg.refresh()
+  },
+
+  goGoals() {
+    wx.navigateTo({ url: '/pages/goals/goals' })
+  },
+
+  logout() {
+    wx.showModal({
+      title: '退出登录',
+      content: '确定退出当前账号并返回登录界面吗？',
+      confirmColor: '#b3382c',
+      success: (res) => {
+        if (!res.confirm) return
+        wx.removeStorageSync('token')
+        wx.removeStorageSync('user')
+        app.globalData.token = ''
+        app.globalData.user = null
+        wx.reLaunch({ url: '/pages/login/login' })
+      }
+    })
   }
 })

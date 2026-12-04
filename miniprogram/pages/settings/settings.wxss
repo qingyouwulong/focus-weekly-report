@@ -63,3 +63,8 @@
   color: #2f5d8a;
   margin-top: 8rpx;
 }
+
+.logout-btn {
+  color: #b3382c;
+  border-color: #b3382c;
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "单科周目标",
+  "usingComponents": {
+    "bg-layer": "/components/bg-layer/bg-layer"
+  }
+}

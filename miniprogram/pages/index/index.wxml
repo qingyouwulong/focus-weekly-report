@@ -18,7 +18,7 @@
   </view>
 
   <view class="card">
-    <button class="btn-primary btn-primary--ghost" bindtap="goSettings">外观设置</button>
+    <button class="btn-primary btn-primary--ghost" bindtap="goSettings">设置</button>
   </view>
 
   <view class="card">
